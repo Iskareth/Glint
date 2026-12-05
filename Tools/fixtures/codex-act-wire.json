@@ -1,0 +1,119 @@
+{
+  "codexVersion": "0.172.0",
+  "about": [
+    "Every word Glint's ChatGPT act path matches on Codex's wire. CodexActWire.swift holds the same words,",
+    "and CodexActWireTests fails if only one of the two changes. Names, keys and Codex's own fixed",
+    "sentences only: no id, no address, no account, nothing of a user's.",
+    "Read from Codex's source at rust-v0.172.0, as the act research and the act probe read it (summarised,",
+    "nothing executed), and from the pinned schema in Tools/fixtures/codex-schema/0.172.0/ wherever that",
+    "has the shape; the tests hold every key set to that schema and every word to Tools/spike-codex-act.py",
+    "and Tools/fake-codex-act.py. Sets are written sorted.",
+    "`measured` holds what the owner's paid checks recorded on the wire (707-2, 708 and 709 run 2, on",
+    "2026-12-04; G-P3 passed with the owner's hand check, OWNER-CHECKS 709), here and in",
+    "CodexActWire.swift together. `codeMode`, `notices` and `appMeta` are decision A's words (2026-12-04).",
+    "The daily watch reads `approval.labels` and `approval.questionIdPrefix`: Allow, Cancel and the prefix",
+    "must stay in Codex's source, and a label in neither list is new. Glint sends only `labels.sent`;",
+    "`labels.remembering` are offered only in auto mode and are never sent."
+  ],
+  "sources": {
+    "appsServer": "the act design 2.2: ChatGPT's connections as the one hosted MCP server",
+    "approval": "rust-v0.172.0 core/src/mcp_tool_call.rs (the flag-off question; prompt mode offers Allow and Cancel only, auto mode adds the remembering pair); the pinned schema's ToolRequestUserInputParams and ToolRequestUserInputResponse",
+    "item": "the pinned schema's McpToolCallThreadItem, McpToolCallAppContext, McpToolCallStatus and McpToolCallProgressNotification",
+    "ended": "rust-v0.172.0 core/src/mcp_tool_call.rs (notify_mcp_tool_call_skip and the Abort reasons); report.md R12 for the cancel text, which 709 confirms on the wire",
+    "resources": "the DC10 source check of 2026-11-29 at rust-v0.172.0 (the three tools registered whenever an MCP server is present, never asking); option A, the owner, 2026-12-01 (PLAN 3.9); the server argument as the act fake sends it, which 713 shows live",
+    "steer": "the pinned schema's TurnSteerParams and its CodexErrorInfo variant activeTurnNotSteerable",
+    "catalogueSignals": "the pinned schema's AppListUpdatedNotification, McpServerStatusUpdatedNotification and McpServerStatus.toolListMeta; ending the act on them is the build plan's B1 2",
+    "toolMeta": "the act probe's tool decode, which 705 ran on the owner's account on 2026-11-29: no tool without an app id",
+    "fileParams": "report.md A1: the 0.169.0 binary's strings and rust-v0.172.0 core/src/mcp_openai_file.rs",
+    "codeMode": "run 707-2 (2026-12-04, on the wire): code mode in its table form, the direct list beside enabled; rust-v0.172.0 features/src/feature_configs.rs CodeModeConfigToml (deny_unknown_fields); codex-mcp/src/codex_apps.rs and tools.rs for the namespace and its 113-byte bound",
+    "notices": "run 707-2: the warning Codex sends once per thread at its first turn while code_mode_host is off (rust-v0.172.0 session/turn_context.rs)",
+    "appMeta": "rust-v0.172.0: core/src/mcp_tool_call/account.rs resolve_account (link_id), mcp_tool_call.rs link_is_implicit (implicit_link::), codex-mcp auth_elicitation.rs MCP_TOOL_CODEX_APPS_META_KEY and runtime_projection.rs synthetic_link, rmcp-client rmcp_client.rs meta_string and list_tools_with_connector_ids (openai/apps), codex-mcp/src/model_search.rs (connector_openai_); chatgpt/src/connectors.rs at rust-v0.100.0 DISALLOWED_CONNECTOR_PREFIX"
+  },
+  "appsServer": "codex_apps",
+  "approval": {
+    "method": "item/tool/requestUserInput",
+    "questionIdPrefix": "mcp_tool_call_approval_",
+    "questionHeader": "Approve app tool call?",
+    "labels": {
+      "sent": ["Allow", "Cancel"],
+      "remembering": ["Allow for this session", "Allow and don't ask me again"]
+    },
+    "requestKeys": ["autoResolutionMs", "isBlocking", "itemId", "questions", "threadId", "turnId"],
+    "requiredRequestKeys": ["isBlocking", "itemId", "questions", "threadId", "turnId"],
+    "questionKeys": ["header", "id", "isOther", "isSecret", "options", "question"],
+    "optionKeys": ["description", "label"]
+  },
+  "item": {
+    "type": "mcpToolCall",
+    "progressMethod": "item/mcpToolCall/progress",
+    "keys": [
+      "appContext", "arguments", "durationMs", "environmentId", "error", "id", "mcpAppResourceUri", "mcpAppUi",
+      "pluginId", "readOnlyHint", "result", "server", "status", "tool", "type"
+    ],
+    "requiredKeys": ["arguments", "id", "server", "status", "tool", "type"],
+    "appContextKeys": ["actionName", "appName", "connectorId", "linkId", "resourceUri"],
+    "statuses": ["completed", "failed", "inProgress"]
+  },
+  "ended": {
+    "cancelText": "user cancelled MCP tool call",
+    "preDispatchTexts": ["MCP tool call blocked by app configuration", "MCP tool call cancelled before approval"]
+  },
+  "resources": {
+    "tools": ["list_mcp_resource_templates", "list_mcp_resources", "read_mcp_resource"],
+    "listTools": ["list_mcp_resource_templates", "list_mcp_resources"],
+    "serverArgument": "server",
+    "unnamedListServer": "codex"
+  },
+  "steer": {
+    "method": "turn/steer",
+    "requiredParams": ["expectedTurnId", "input", "threadId"],
+    "notSteerable": "activeTurnNotSteerable"
+  },
+  "catalogueSignals": {
+    "appListUpdated": "app/list/updated",
+    "startupStatusUpdated": "mcpServer/startupStatus/updated",
+    "ready": "ready",
+    "toolListMeta": "toolListMeta"
+  },
+  "toolMeta": {
+    "connectorName": "connector_name",
+    "connectorId": "connector_id"
+  },
+  "fileParams": {
+    "metaKey": "openai/fileParams",
+    "descriptionMarker": "This parameter expects an absolute local file path"
+  },
+  "codeMode": {
+    "enabledKey": "features.code_mode.enabled",
+    "directNamespacesKey": "features.code_mode.direct_only_tool_namespaces",
+    "namespacePrefix": "mcp__codex_apps__",
+    "namePartPattern": "[a-z0-9_]{1,96}",
+    "tableKeys": ["direct_only_tool_namespaces", "enabled"]
+  },
+  "notices": {
+    "codeModeUnavailablePrefix": "Code Mode is unavailable because",
+    "codeModeUnavailableLabel": "code_mode_unavailable"
+  },
+  "appMeta": {
+    "connectorId": "connector_id",
+    "connectorName": "connector_name",
+    "connectorDisplayName": "connector_display_name",
+    "linkId": "link_id",
+    "codexApps": "_codex_apps",
+    "requiresExplicitLinkId": "requires_explicit_link_id",
+    "syntheticLink": "synthetic_link",
+    "listMetaApps": "openai/apps",
+    "listMetaConnectorId": "connectorId",
+    "listMetaConnectorName": "connectorName",
+    "implicitLinkPrefix": "implicit_link::",
+    "firstPartyIdPrefix": "connector_openai_"
+  },
+  "measured": {
+    "707": {"itemKeyOrder": [
+      "type", "id", "server", "environmentId", "tool", "status", "arguments", "appContext", "mcpAppUi", "pluginId",
+      "readOnlyHint", "result", "error", "durationMs", "startedAtMs", "completedAtMs"
+    ]},
+    "708": {"requestKeys": ["autoResolutionMs", "isBlocking", "itemId", "questions", "threadId", "turnId"]},
+    "709": {"cancelText": "user cancelled MCP tool call"}
+  }
+}

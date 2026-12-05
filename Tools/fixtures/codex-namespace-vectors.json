@@ -1,0 +1,1628 @@
+{
+ "about": [
+  "Decision A's shared vectors (2026-12-04): Codex 0.172.0's naming rules as the act mirrors them, and",
+  "which apps an act offers as the user's own. CodexDirectNamespacesTests and CodexActAppsTests read",
+  "them in Swift, Tools/tests/test_spike_codex_act.py in Python, so the two mirrors cannot drift.",
+  "Invented names and placeholder ids only; nothing of anyone's account.",
+  "sanitize: utils/plugins/src/mcp_connector.rs sanitize_name (sanitize_slug, then '-' to '_'), by",
+  "Unicode scalar. rustTrim: Rust's str::trim, the Unicode White_Space property. connectorName: the",
+  "tool's own connector_name, else connector_display_name (rmcp-client meta_string), unchanged from",
+  "the act probe. catalogues: codex_apps tools by key with their _meta (and toolListMeta where given);",
+  "want.offered is the connections offered, sorted; want.namespaces the direct list (null when none);",
+  "want.leftOutApps every app not offered; want.leftOutByNamespace the user's apps a shared or",
+  "hash-shaped namespace or a long name left out; want.connectorless a tool with no id (a must-stop)."
+ ],
+ "sanitize": [
+  {
+   "name": "Linear",
+   "want": "linear"
+  },
+  {
+   "name": "Google Drive",
+   "want": "google_drive"
+  },
+  {
+   "name": "a..b",
+   "want": "a__b"
+  },
+  {
+   "name": "--x--",
+   "want": "x"
+  },
+  {
+   "name": "_x_",
+   "want": "x"
+  },
+  {
+   "name": "",
+   "want": "app"
+  },
+  {
+   "name": "!!!",
+   "want": "app"
+  },
+  {
+   "name": "My App!",
+   "want": "my_app"
+  },
+  {
+   "name": "a  b",
+   "want": "a__b"
+  },
+  {
+   "name": "Caf\u00e9",
+   "want": "caf"
+  },
+  {
+   "name": "Cafe\u0301 Bar",
+   "want": "cafe__bar"
+  },
+  {
+   "name": "Caf\u00e9 Bar",
+   "want": "caf__bar"
+  },
+  {
+   "name": "\u00dcn\u00efcode",
+   "want": "n_code"
+  },
+  {
+   "name": "\u212aelvin",
+   "want": "elvin"
+  },
+  {
+   "name": "x\ud83d\udc68\u200d\ud83d\udcbby",
+   "want": "x___y"
+  },
+  {
+   "name": "Linear 2",
+   "want": "linear_2"
+  }
+ ],
+ "rustTrim": [
+  {
+   "text": " Linear ",
+   "want": "Linear"
+  },
+  {
+   "text": "\u0085Linear\u0085",
+   "want": "Linear"
+  },
+  {
+   "text": "\u00a0Linear\u00a0",
+   "want": "Linear"
+  },
+  {
+   "text": "\u2028Linear\u2029",
+   "want": "Linear"
+  },
+  {
+   "text": "\u3000Linear\u3000",
+   "want": "Linear"
+  },
+  {
+   "text": "\tLinear\n",
+   "want": "Linear"
+  },
+  {
+   "text": "\u200bLinear\u200b",
+   "want": "\u200bLinear\u200b"
+  },
+  {
+   "text": "\u001cLinear",
+   "want": "\u001cLinear"
+  },
+  {
+   "text": " \u3000 ",
+   "want": ""
+  }
+ ],
+ "connectorName": [
+  {
+   "meta": {
+    "connector_name": "Linear",
+    "connector_display_name": "Other"
+   },
+   "want": "Linear"
+  },
+  {
+   "meta": {
+    "connector_name": " Linear\u3000"
+   },
+   "want": "Linear"
+  },
+  {
+   "meta": {
+    "connector_name": " \t",
+    "connector_display_name": " Notion "
+   },
+   "want": "Notion"
+  },
+  {
+   "meta": {
+    "connector_name": 7,
+    "connector_display_name": "Linear"
+   },
+   "want": "Linear"
+  },
+  {
+   "meta": {
+    "connector_name": "",
+    "connector_display_name": " "
+   },
+   "want": null
+  },
+  {
+   "meta": {},
+   "want": null
+  },
+  {
+   "meta": {
+    "connector_name": "\u001c"
+   },
+   "want": "\u001c"
+  }
+ ],
+ "catalogues": [
+  {
+   "label": "the user's apps are offered, Codex's own left out",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "notion_0",
+     "_meta": {
+      "connector_id": "id-notion",
+      "connector_name": "Notion",
+      "link_id": "link-notion"
+     }
+    },
+    {
+     "key": "web_run",
+     "_meta": {
+      "connector_id": "connector_openai_search_service",
+      "connector_name": "Search Service",
+      "link_id": "implicit_link::search"
+     }
+    },
+    {
+     "key": "pets_adopt",
+     "_meta": {
+      "connector_id": "id-pets",
+      "connector_name": "Pets",
+      "_codex_apps": {
+       "synthetic_link": true
+      }
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear",
+     "Notion"
+    ],
+    "namespaces": [
+     "mcp__codex_apps__linear",
+     "mcp__codex_apps__notion"
+    ],
+    "leftOutApps": 2,
+    "leftOutByNamespace": 0
+   }
+  },
+  {
+   "label": "an OpenAI first-party id",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "connector_openai_helper",
+      "connector_name": "Helper",
+      "link_id": "link-h"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "a first-party id behind whitespace",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": " connector_openai_helper",
+      "connector_name": "Helper",
+      "link_id": "link-h"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "a first-party id in another case",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "Connector_OpenAI_helper",
+      "connector_name": "Helper",
+      "link_id": "link-h"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "an implicit link",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "implicit_link::helper"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "an implicit link behind whitespace",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "\u00a0implicit_link::helper"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "no link",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "a blank link",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": " \u3000"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "a numeric link",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": 7
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "links that differ across one app's tools",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-1"
+     }
+    },
+    {
+     "key": "x_1",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-2"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "one link with and without whitespace",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-1"
+     }
+    },
+    {
+     "key": "x_1",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": " link-1 "
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Helper",
+     "Linear"
+    ],
+    "leftOutApps": 0
+   }
+  },
+  {
+   "label": "requires_explicit_link_id true",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-h",
+      "_codex_apps": {
+       "requires_explicit_link_id": true
+      }
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "requires_explicit_link_id not plainly false",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-h",
+      "_codex_apps": {
+       "requires_explicit_link_id": "no"
+      }
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "requires_explicit_link_id null",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-h",
+      "_codex_apps": {
+       "requires_explicit_link_id": null
+      }
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "synthetic_link true",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-h",
+      "_codex_apps": {
+       "synthetic_link": true
+      }
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "_codex_apps not an object",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-h",
+      "_codex_apps": "set"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "both markers plainly false",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-h",
+      "_codex_apps": {
+       "requires_explicit_link_id": false,
+       "synthetic_link": false
+      }
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Helper",
+     "Linear"
+    ],
+    "leftOutApps": 0
+   }
+  },
+  {
+   "label": "one of the five names 705 measured as Codex's own, every other marker passing",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-pets",
+      "connector_name": "Pets",
+      "link_id": "link-p"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "one of the five names in another case and spacing",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-docs",
+      "connector_name": "CODEX document-control",
+      "link_id": "link-d"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "a tool with no connector name",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-h"
+     }
+    },
+    {
+     "key": "x_1",
+     "_meta": {
+      "connector_id": "id-helper",
+      "link_id": "link-h"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "a display name only",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "  ",
+      "connector_display_name": "Helper",
+      "link_id": "link-h"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "names that disagree across one app's tools",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-h"
+     }
+    },
+    {
+     "key": "x_1",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper Two",
+      "link_id": "link-h"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "a name trimmed as Rust trims",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "\u2028Helper\u0085",
+      "link_id": "link-h"
+     }
+    },
+    {
+     "key": "x_1",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-h"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Helper",
+     "Linear"
+    ],
+    "leftOutApps": 0
+   }
+  },
+  {
+   "label": "an id trimmed as Rust trims groups with its untrimmed twin",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "x_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Helper",
+      "link_id": "link-h"
+     }
+    },
+    {
+     "key": "x_1",
+     "_meta": {
+      "connector_id": " id-helper ",
+      "connector_name": "Helper",
+      "link_id": "link-h"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Helper",
+     "Linear"
+    ],
+    "leftOutApps": 0
+   }
+  },
+  {
+   "label": "two of the user's apps whose names sanitise alike: both left out",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "twin_0",
+     "_meta": {
+      "connector_id": "id-twin",
+      "connector_name": "Linear.",
+      "link_id": "link-t"
+     }
+    },
+    {
+     "key": "notion_0",
+     "_meta": {
+      "connector_id": "id-notion",
+      "connector_name": "Notion",
+      "link_id": "link-notion"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Notion"
+    ],
+    "namespaces": [
+     "mcp__codex_apps__notion"
+    ],
+    "leftOutApps": 2,
+    "leftOutByNamespace": 2
+   }
+  },
+  {
+   "label": "the user's app sharing a namespace with a left-out built-in",
+   "tools": [
+    {
+     "key": "notion_0",
+     "_meta": {
+      "connector_id": "id-notion",
+      "connector_name": "Notion",
+      "link_id": "link-notion"
+     }
+    },
+    {
+     "key": "helper_0",
+     "_meta": {
+      "connector_id": "id-helper",
+      "connector_name": "Doc Helper",
+      "link_id": "link-h"
+     }
+    },
+    {
+     "key": "doc_cmd",
+     "_meta": {
+      "connector_id": "connector_openai_doc_helper",
+      "connector_name": "Doc-Helper",
+      "link_id": "implicit_link::d"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Notion"
+    ],
+    "leftOutApps": 2,
+    "leftOutByNamespace": 1
+   }
+  },
+  {
+   "label": "a built-in whose display name alone sanitises to the user's app's namespace",
+   "tools": [
+    {
+     "key": "notion_0",
+     "_meta": {
+      "connector_id": "id-notion",
+      "connector_name": "Notion",
+      "link_id": "link-notion"
+     }
+    },
+    {
+     "key": "b_0",
+     "_meta": {
+      "connector_id": "connector_openai_b",
+      "connector_display_name": "Notion"
+     }
+    }
+   ],
+   "want": {
+    "offered": [],
+    "namespaces": null,
+    "leftOutApps": 2,
+    "leftOutByNamespace": 1
+   }
+  },
+  {
+   "label": "a namespace shaped like another's hashed one",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "h_0",
+     "_meta": {
+      "connector_id": "id-hashy",
+      "connector_name": "Linear 0123456789ab",
+      "link_id": "link-x"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "namespaces": [
+     "mcp__codex_apps__linear"
+    ],
+    "leftOutApps": 1,
+    "leftOutByNamespace": 1
+   }
+  },
+  {
+   "label": "a name part over 96",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "long_0",
+     "_meta": {
+      "connector_id": "id-long",
+      "connector_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "link_id": "link-l"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear"
+    ],
+    "leftOutApps": 1,
+    "leftOutByNamespace": 1
+   }
+  },
+  {
+   "label": "a name part of exactly 96",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "long_0",
+     "_meta": {
+      "connector_id": "id-long",
+      "connector_name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "link_id": "link-l"
+     }
+    }
+   ],
+   "want": {
+    "offered": [
+     "Linear",
+     "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "leftOutApps": 0
+   }
+  },
+  {
+   "label": "no app of the user's",
+   "tools": [
+    {
+     "key": "web_run",
+     "_meta": {
+      "connector_id": "connector_openai_search_service",
+      "connector_name": "Search Service",
+      "link_id": "implicit_link::search"
+     }
+    },
+    {
+     "key": "pets_adopt",
+     "_meta": {
+      "connector_id": "id-pets",
+      "connector_name": "Pets",
+      "_codex_apps": {
+       "synthetic_link": true
+      }
+     }
+    }
+   ],
+   "want": {
+    "offered": [],
+    "namespaces": null,
+    "leftOutApps": 2
+   }
+  },
+  {
+   "label": "a catalogue override that agrees",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "notion_0",
+     "_meta": {
+      "connector_id": "id-notion",
+      "connector_name": "Notion",
+      "link_id": "link-notion"
+     }
+    }
+   ],
+   "toolListMeta": {
+    "openai/apps": [
+     {
+      "connectorId": " id-linear",
+      "connectorName": " Linear "
+     }
+    ]
+   },
+   "want": {
+    "offered": [
+     "Linear",
+     "Notion"
+    ],
+    "leftOutApps": 0
+   }
+  },
+  {
+   "label": "a catalogue override that disagrees leaves the app out",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "notion_0",
+     "_meta": {
+      "connector_id": "id-notion",
+      "connector_name": "Notion",
+      "link_id": "link-notion"
+     }
+    }
+   ],
+   "toolListMeta": {
+    "openai/apps": [
+     {
+      "connectorId": "id-linear",
+      "connectorName": "Linear Two"
+     }
+    ]
+   },
+   "want": {
+    "offered": [
+     "Notion"
+    ],
+    "leftOutApps": 1
+   }
+  },
+  {
+   "label": "a catalogue override's other name joins the buckets",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "notion_0",
+     "_meta": {
+      "connector_id": "id-notion",
+      "connector_name": "Notion",
+      "link_id": "link-notion"
+     }
+    }
+   ],
+   "toolListMeta": {
+    "openai/apps": [
+     {
+      "connectorId": "id-linear",
+      "connectorName": "Notion"
+     }
+    ]
+   },
+   "want": {
+    "offered": [],
+    "namespaces": null,
+    "leftOutApps": 2,
+    "leftOutByNamespace": 1
+   }
+  },
+  {
+   "label": "a catalogue override for another id is ignored",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "notion_0",
+     "_meta": {
+      "connector_id": "id-notion",
+      "connector_name": "Notion",
+      "link_id": "link-notion"
+     }
+    }
+   ],
+   "toolListMeta": {
+    "openai/apps": [
+     {
+      "connectorId": "id-other",
+      "connectorName": "Linear Two"
+     }
+    ]
+   },
+   "want": {
+    "offered": [
+     "Linear",
+     "Notion"
+    ],
+    "leftOutApps": 0
+   }
+  },
+  {
+   "label": "a blank catalogue override is ignored",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "notion_0",
+     "_meta": {
+      "connector_id": "id-notion",
+      "connector_name": "Notion",
+      "link_id": "link-notion"
+     }
+    }
+   ],
+   "toolListMeta": {
+    "openai/apps": [
+     {
+      "connectorId": "id-linear",
+      "connectorName": " "
+     }
+    ]
+   },
+   "want": {
+    "offered": [
+     "Linear",
+     "Notion"
+    ],
+    "leftOutApps": 0
+   }
+  },
+  {
+   "label": "a tool with no connector id",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "y_0",
+     "_meta": {
+      "connector_name": "Mystery",
+      "link_id": "link-y"
+     }
+    }
+   ],
+   "want": {
+    "connectorless": true
+   }
+  },
+  {
+   "label": "a tool with a blank connector id",
+   "tools": [
+    {
+     "key": "linear_0",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "linear_1",
+     "_meta": {
+      "connector_id": "id-linear",
+      "connector_name": "Linear",
+      "link_id": "link-linear"
+     }
+    },
+    {
+     "key": "y_0",
+     "_meta": {
+      "connector_id": " \u2028",
+      "connector_name": "Mystery",
+      "link_id": "link-y"
+     }
+    }
+   ],
+   "want": {
+    "connectorless": true
+   }
+  }
+ ]
+}

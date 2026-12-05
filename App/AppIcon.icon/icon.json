@@ -1,0 +1,26 @@
+{
+  "fill" : {
+    "solid" : "extended-srgb:0.00000,0.00000,0.00000,1.00000"
+  },
+  "groups" : [
+    {
+      "layers" : [
+        {
+          "image-name" : "star.svg",
+          "name" : "star"
+        },
+        {
+          "image-name" : "glow.svg",
+          "name" : "glow"
+        },
+        {
+          "image-name" : "orbit.svg",
+          "name" : "orbit"
+        }
+      ]
+    }
+  ],
+  "supported-platforms" : {
+    "squares" : "shared"
+  }
+}

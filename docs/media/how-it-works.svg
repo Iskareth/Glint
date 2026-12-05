@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 596" width="800" height="596" role="img" aria-labelledby="t d">
+  <title id="t">How Glint works</title>
+  <desc id="d">Ask: you select text in any app and click the spark or press Control-Space. Glint reads the selection through macOS Accessibility, never the clipboard passively, and sends it to the official claude CLI or codex app-server on your own plan; Glint holds no tokens. The reply streams into the popover as plain text, and Return writes it back into the app, where Command-Z undoes it. Act: your prompt and the selection go to your AI, which picks a tool from the connections on your own account, such as Linear, Notion or Slack. Lookups run; every write waits at a preview until you press Command-Return or have set that tool to Always allow. Then the change lands in the tool.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0.8 L9 5 L0 9.2 z" fill="#7c7c86"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .h1 { font-size: 21px; font-weight: 700; fill: #111114; letter-spacing: -0.2px; }
+    .sub { font-size: 13.5px; fill: #5a5a63; }
+    .lane { font-size: 11px; font-weight: 700; fill: #3a3a42; letter-spacing: 1.4px; }
+    .lanetext { font-size: 13px; fill: #5a5a63; }
+    .bt { font-size: 14.5px; font-weight: 700; fill: #111114; }
+    .bb { font-size: 12.5px; fill: #44444c; }
+    .dt { font-size: 14.5px; font-weight: 700; fill: #ffffff; }
+    .db { font-size: 12.5px; fill: #d6d6dc; }
+    .note { font-size: 12.5px; fill: #3a3a42; }
+    .foot { font-size: 12.5px; fill: #5a5a63; }
+    .box { fill: #ffffff; stroke: #d3d3da; stroke-width: 1; }
+    .dark { fill: #17171a; stroke: #17171a; stroke-width: 1; }
+    .flow { fill: none; stroke: #7c7c86; stroke-width: 1.6; }
+    .pill { fill: #e8e8ed; }
+  </style>
+
+  <!-- The card: its own light ground, so it reads the same on GitHub's light and dark themes. -->
+  <rect x="0.5" y="0.5" width="799" height="595" rx="18" fill="#f6f6f8" stroke="#dcdce2"/>
+
+  <text class="h1" x="28" y="46">How Glint works</text>
+  <text class="sub" x="28" y="70">Glint runs on your Mac and uses the Claude or ChatGPT plan you already have.</text>
+
+  <!-- Lane 1: Ask -->
+  <rect class="pill" x="28" y="94" width="48" height="22" rx="11"/>
+  <text class="lane" x="52" y="109" text-anchor="middle">ASK</text>
+  <text class="lanetext" x="88" y="110">Text in, text out. No tools.</text>
+
+  <rect class="box" x="28" y="128" width="162" height="132" rx="12"/>
+  <text class="bt" x="42" y="154">Any app</text>
+  <text class="bb" x="42" y="176">Select text, then</text>
+  <text class="bb" x="42" y="193">click the spark or</text>
+  <text class="bb" x="42" y="210">press ⌃Space.</text>
+
+  <rect class="dark" x="222" y="128" width="162" height="132" rx="12"/>
+  <text class="dt" x="236" y="154">Glint</text>
+  <text class="db" x="236" y="176">Reads the selection</text>
+  <text class="db" x="236" y="193">through macOS</text>
+  <text class="db" x="236" y="210">Accessibility, never</text>
+  <text class="db" x="236" y="227">the clipboard</text>
+  <text class="db" x="236" y="244">passively.</text>
+
+  <rect class="box" x="416" y="128" width="162" height="132" rx="12"/>
+  <text class="bt" x="430" y="154">Your own AI</text>
+  <text class="bb" x="430" y="176">The official claude</text>
+  <text class="bb" x="430" y="193">CLI or codex</text>
+  <text class="bb" x="430" y="210">app-server, on your</text>
+  <text class="bb" x="430" y="227">plan. Glint holds</text>
+  <text class="bb" x="430" y="244">no tokens.</text>
+
+  <rect class="box" x="610" y="128" width="162" height="132" rx="12"/>
+  <text class="bt" x="624" y="154">The popover</text>
+  <text class="bb" x="624" y="176">The reply streams in</text>
+  <text class="bb" x="624" y="193">at the selection, as</text>
+  <text class="bb" x="624" y="210">plain text. Ask a</text>
+  <text class="bb" x="624" y="227">follow-up, or use it.</text>
+
+  <path class="flow" d="M190 194 H220" marker-end="url(#arrow)"/>
+  <path class="flow" d="M384 194 H414" marker-end="url(#arrow)"/>
+  <path class="flow" d="M578 194 H608" marker-end="url(#arrow)"/>
+
+  <!-- The way back: Return writes the reply into the app it came from. -->
+  <path class="flow" d="M691 260 V280 Q691 288 683 288 H117 Q109 288 109 280 V262" marker-end="url(#arrow)"/>
+  <rect x="160" y="276" width="480" height="24" rx="12" fill="#f6f6f8"/>
+  <text class="note" x="400" y="293" text-anchor="middle">⏎ writes it back into the app, in place or beside the selection. ⌘Z undoes it.</text>
+
+  <!-- Lane 2: Act -->
+  <rect class="pill" x="28" y="334" width="48" height="22" rx="11"/>
+  <text class="lane" x="52" y="349" text-anchor="middle">ACT</text>
+  <text class="lanetext" x="88" y="350">In the tools you connected. Being finished for 1.0.</text>
+
+  <rect class="box" x="28" y="368" width="162" height="132" rx="12"/>
+  <text class="bt" x="42" y="394">Any app</text>
+  <text class="bb" x="42" y="416">Your prompt, with the</text>
+  <text class="bb" x="42" y="433">selection as data:</text>
+  <text class="bb" x="42" y="450">“make this a ticket”.</text>
+
+  <rect class="box" x="222" y="368" width="162" height="132" rx="12"/>
+  <text class="bt" x="236" y="394">Your own AI</text>
+  <text class="bb" x="236" y="416">Picks the tool from</text>
+  <text class="bb" x="236" y="433">the connections on</text>
+  <text class="bb" x="236" y="450">your account: Linear,</text>
+  <text class="bb" x="236" y="467">Notion, Slack…</text>
+
+  <rect class="dark" x="416" y="368" width="162" height="132" rx="12"/>
+  <text class="dt" x="430" y="394">The preview</text>
+  <text class="db" x="430" y="416">Lookups just run.</text>
+  <text class="db" x="430" y="433">Every write waits</text>
+  <text class="db" x="430" y="450">here: ⌘⏎ for this</text>
+  <text class="db" x="430" y="467">once, or Always allow</text>
+  <text class="db" x="430" y="484">for that tool.</text>
+
+  <rect class="box" x="610" y="368" width="162" height="132" rx="12"/>
+  <text class="bt" x="624" y="394">Your tool</text>
+  <text class="bb" x="624" y="416">The ticket, doc page</text>
+  <text class="bb" x="624" y="433">or message lands</text>
+  <text class="bb" x="624" y="450">where it belongs.</text>
+
+  <path class="flow" d="M190 434 H220" marker-end="url(#arrow)"/>
+  <path class="flow" d="M384 434 H414" marker-end="url(#arrow)"/>
+  <path class="flow" d="M578 434 H608" marker-end="url(#arrow)"/>
+
+  <line x1="28" y1="524" x2="772" y2="524" stroke="#e0e0e6"/>
+  <text class="foot" x="28" y="550">No Glint server, no API key. Prompts and replies are never written to disk,</text>
+  <text class="foot" x="28" y="568">unless you pin a conversation or save a memory.</text>
+</svg>

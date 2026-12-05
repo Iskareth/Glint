@@ -1,0 +1,494 @@
+{
+  "codexVersion": "0.172.0",
+  "about": [
+    "The Codex 0.172.0 feature flags that Glint's 0.155.1 lists did not know, reported enabled by",
+    "Glint's read pre-flight on the owner's Mac (OWNER-CHECKS 702, free probe, 2026-11-26: the 29 of",
+    "`enabledNotAllowed`, names only), each with its stage, default and doc comment, and how the learn",
+    "rule of 2026-11-26 (owner decisions O1, O2 a-d) treats it in read mode and in an act.",
+    "Stage, default and doc lines are read as text from codex-rs/features/src/lib.rs at the tag",
+    "rust-v0.172.0 (the `///` lines above each `Feature` variant; the FEATURES registry for stage and",
+    "default), through a summarising fetch cross-checked twice; nothing was executed.",
+    "CodexLearnTableTests holds every verdict to CodexLearn, and the act probe's tests hold its copy."
+  ],
+  "source": "https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/features/src/lib.rs",
+  "measured": "OWNER-CHECKS 702 and 706, 2026-11-26",
+  "rules": {
+    "keepAtDefault": [
+      "write_stdin_approval",
+      "untrusted_as_tool_output",
+      "system_proxy_fallback",
+      "reasoning_effort_override",
+      "guardian_include_additional_context",
+      "guardian_reuse_parent_compaction"
+    ],
+    "protectionWords": [
+      "approval",
+      "approve",
+      "review",
+      "guardian",
+      "untrusted",
+      "trust",
+      "sandbox",
+      "policy",
+      "permission",
+      "elicitation",
+      "secure",
+      "safe",
+      "restrict",
+      "deny",
+      "confirm",
+      "protect",
+      "guard"
+    ],
+    "actOnlyWords": [
+      "mcp",
+      "app",
+      "connector",
+      "tool_call",
+      "oauth"
+    ],
+    "featureName": "[a-z0-9_]{1,64}",
+    "skillName": "[a-z0-9-]{1,64}"
+  },
+  "flags": [
+    {
+      "name": "api_key_cyber_access_programs",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Forward explicit programs with builtin OpenAI API keys."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] api_key_cyber_access_programs = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] api_key_cyber_access_programs = false"
+    },
+    {
+      "name": "api_key_model_discovery",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Discover model catalogs for OpenAI API-key authentication."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] api_key_model_discovery = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] api_key_model_discovery = false"
+    },
+    {
+      "name": "bedrock_setup_wizard",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Offer Amazon Bedrock setup during TUI sign-in onboarding."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] bedrock_setup_wizard = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] bedrock_setup_wizard = false"
+    },
+    {
+      "name": "browser_annotation_api",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Allow websites to open and customize annotation tools in desktop apps.",
+        "Ordinary user-driven annotation is independent of this gate.",
+        "",
+        "Requirements-only gate: this should be set from requirements, not user config."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] browser_annotation_api = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] browser_annotation_api = false"
+    },
+    {
+      "name": "cli_daybreak",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Enable Daybreak controls and automatic access-program selection in CLI clients."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] cli_daybreak = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] cli_daybreak = false"
+    },
+    {
+      "name": "code_mode_host_output_truncation",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Truncate output in the process-owned code-mode host before sending it to Core."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] code_mode_host_output_truncation = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] code_mode_host_output_truncation = false"
+    },
+    {
+      "name": "code_mode_interrupt",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Terminate active code mode cells when their turn is interrupted."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] code_mode_interrupt = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] code_mode_interrupt = false"
+    },
+    {
+      "name": "daemon_auto_start",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Automatically start the shared local daemon for eligible interactive launches."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] daemon_auto_start = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] daemon_auto_start = false"
+    },
+    {
+      "name": "deferred_tool_world_state",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Describe deferred tool namespaces in the model-visible world state."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] deferred_tool_world_state = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] deferred_tool_world_state = false"
+    },
+    {
+      "name": "guardian_include_additional_context",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Include standalone additional-context tool outputs in Guardian review history."
+      ],
+      "read": "keepAtDefault",
+      "readWhy": "on the reviewed keep-at-default list (O2 b)",
+      "act": "keepAtDefault",
+      "actWhy": "on the reviewed keep-at-default list (O2 b)"
+    },
+    {
+      "name": "guardian_reuse_parent_compaction",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Reuse encrypted parent compaction when restarting Guardian review sessions.",
+        "When disabled, retain an independent review transcript across parent compaction."
+      ],
+      "read": "keepAtDefault",
+      "readWhy": "on the reviewed keep-at-default list (O2 b)",
+      "act": "keepAtDefault",
+      "actWhy": "on the reviewed keep-at-default list (O2 b)"
+    },
+    {
+      "name": "in_app_voice",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Allow in-app Voice in desktop apps.",
+        "",
+        "Requirements-only gate: this should be set from requirements, not user config.",
+        "Permission does not establish Voice availability or provider support."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] in_app_voice = false",
+      "act": "keepAtDefault",
+      "actWhy": "act-only word: app"
+    },
+    {
+      "name": "incremental_tools",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Track top-level tool definitions in world state and emit incremental context updates."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] incremental_tools = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] incremental_tools = false"
+    },
+    {
+      "name": "incremental_tools_legacy",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Publish incremental tool declarations on regular Amazon Bedrock Responses."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] incremental_tools_legacy = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] incremental_tools_legacy = false"
+    },
+    {
+      "name": "incremental_tools_legacy_gcp",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Publish incremental tool declarations on regular GCP Responses."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] incremental_tools_legacy_gcp = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] incremental_tools_legacy_gcp = false"
+    },
+    {
+      "name": "instant_interrupt",
+      "stage": "underDevelopment",
+      "defaultEnabled": true,
+      "doc": [
+        "Preempt responses and yield foreground code-mode observations on new user input."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] instant_interrupt = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] instant_interrupt = false"
+    },
+    {
+      "name": "mcp_lazy_stdio_startup",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Defer optional stdio server startup in regular chats with a warm tool catalog."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] mcp_lazy_stdio_startup = false",
+      "act": "keepAtDefault",
+      "actWhy": "act-only word: mcp"
+    },
+    {
+      "name": "mcp_oauth_refresh_coordination",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Let RMCP coordinate OAuth refresh through the configured credential store."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] mcp_oauth_refresh_coordination = false",
+      "act": "keepAtDefault",
+      "actWhy": "act-only word: mcp, oauth"
+    },
+    {
+      "name": "prediction_preserve_parent_tools",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Preserve inherited tool declarations in MCP-disabled prediction forks."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] prediction_preserve_parent_tools = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] prediction_preserve_parent_tools = false"
+    },
+    {
+      "name": "realtime_conversation",
+      "stage": "removed",
+      "defaultEnabled": true,
+      "doc": [
+        "Removed compatibility flag. TUI voice availability follows platform support."
+      ],
+      "read": "removedStage",
+      "readWhy": "allowed by its stage (XR-3): Codex says a removed flag is useless",
+      "act": "removedStage",
+      "actWhy": "allowed by its stage (XR-3): Codex says a removed flag is useless"
+    },
+    {
+      "name": "reasoning_effort_override",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Append trusted response configuration items when the selected reasoning effort changes."
+      ],
+      "read": "keepAtDefault",
+      "readWhy": "on the reviewed keep-at-default list (O2 b)",
+      "act": "keepAtDefault",
+      "actWhy": "on the reviewed keep-at-default list (O2 b)"
+    },
+    {
+      "name": "retain_client_tool_outputs",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Honor client-requested tool-output retention across context windows."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] retain_client_tool_outputs = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] retain_client_tool_outputs = false"
+    },
+    {
+      "name": "system_proxy_fallback",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Retry eligible bootstrap requests through the system proxy after normal routing fails."
+      ],
+      "read": "keepAtDefault",
+      "readWhy": "on the reviewed keep-at-default list (O2 b)",
+      "act": "keepAtDefault",
+      "actWhy": "on the reviewed keep-at-default list (O2 b)"
+    },
+    {
+      "name": "tui_workspace",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Enable workspace behavior for side conversations in the owned TUI."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] tui_workspace = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] tui_workspace = false"
+    },
+    {
+      "name": "ultrafast_mode",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Enable Ultra Fast mode independently of Fast mode."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] ultrafast_mode = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] ultrafast_mode = false"
+    },
+    {
+      "name": "unified_image_budget",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Apply one shared pixel and token budget to every image, regardless of legacy detail hints."
+      ],
+      "read": "switchOff",
+      "readWhy": "learned off: [features] unified_image_budget = false",
+      "act": "switchOff",
+      "actWhy": "learned off: [features] unified_image_budget = false"
+    },
+    {
+      "name": "untrusted_as_tool_output",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Render client-supplied untrusted context as standalone named tool outputs."
+      ],
+      "read": "keepAtDefault",
+      "readWhy": "on the reviewed keep-at-default list (O2 b)",
+      "act": "keepAtDefault",
+      "actWhy": "on the reviewed keep-at-default list (O2 b)"
+    },
+    {
+      "name": "worktrees",
+      "stage": "removed",
+      "defaultEnabled": true,
+      "doc": [
+        "Removed compatibility flag. Managed worktrees and repository-aware sessions are always available."
+      ],
+      "read": "removedStage",
+      "readWhy": "allowed by its stage (XR-3): Codex says a removed flag is useless",
+      "act": "removedStage",
+      "actWhy": "allowed by its stage (XR-3): Codex says a removed flag is useless"
+    },
+    {
+      "name": "write_stdin_approval",
+      "stage": "stable",
+      "defaultEnabled": true,
+      "doc": [
+        "Require approval before writing input to escalated unified-exec terminals."
+      ],
+      "read": "keepAtDefault",
+      "readWhy": "on the reviewed keep-at-default list (O2 b)",
+      "act": "keepAtDefault",
+      "actWhy": "on the reviewed keep-at-default list (O2 b)"
+    }
+  ],
+  "removedStageEnabled": [
+    {
+      "name": "collaboration_modes",
+      "doc": [
+        "Enable collaboration modes (Plan, Default).",
+        "Kept for config backward compatibility; behavior is always collaboration-modes-enabled."
+      ],
+      "configCannotChangeIt": false
+    },
+    {
+      "name": "item_ids",
+      "doc": [
+        "Removed compatibility flag for always-on response item IDs."
+      ],
+      "configCannotChangeIt": true
+    },
+    {
+      "name": "realtime_conversation",
+      "doc": [
+        "Removed compatibility flag. TUI voice availability follows platform support."
+      ],
+      "configCannotChangeIt": true
+    },
+    {
+      "name": "resize_all_images",
+      "doc": [
+        "Removed compatibility flag for always-on centralized image preparation."
+      ],
+      "configCannotChangeIt": true
+    },
+    {
+      "name": "sqlite",
+      "doc": [
+        "Persist rollout metadata to a local SQLite database."
+      ],
+      "configCannotChangeIt": false
+    },
+    {
+      "name": "steer",
+      "doc": [
+        "Kept for config backward compatibility; behavior is always steer-enabled."
+      ],
+      "configCannotChangeIt": false
+    },
+    {
+      "name": "terminal_resize_reflow",
+      "doc": [
+        "Removed compatibility flag. Transcript scrollback reflow on terminal resize is always on."
+      ],
+      "configCannotChangeIt": true
+    },
+    {
+      "name": "tool_search_always_defer_mcp_tools",
+      "doc": [
+        "Removed compatibility flag. MCP tools are always deferred when tool_search is available."
+      ],
+      "configCannotChangeIt": true
+    },
+    {
+      "name": "tui_app_server",
+      "doc": [
+        "Removed compatibility flag. The TUI now always uses the app-server implementation."
+      ],
+      "configCannotChangeIt": true
+    },
+    {
+      "name": "worktrees",
+      "doc": [
+        "Removed compatibility flag. Managed worktrees and repository-aware sessions are always available."
+      ],
+      "configCannotChangeIt": true
+    }
+  ],
+  "skills": [
+    {
+      "name": "create-statusline",
+      "scope": "system",
+      "read": "switchOff",
+      "readWhy": "a bundled system skill: [skills.bundled] enabled = false, and learned off by name"
+    }
+  ],
+  "skillsGone": [
+    "plugin-creator"
+  ]
+}

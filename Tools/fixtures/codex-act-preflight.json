@@ -1,0 +1,1679 @@
+{
+ "about": [
+  "The answers an act's pre-flight reads, as Tools/fake-codex-act.py gives them in its first-party scenario",
+  "(Codex 0.172.0's shapes), with Glint's act -c flags (CodexRecipe.actSessionFlags: code_mode in its table",
+  "form, no direct list — the discovery process) and Glint's read-mode config.toml with nothing learned.",
+  "Two of Codex's own apps are listed beside the user's three, carrying the markers that leave them out",
+  "(an OpenAI first-party id and an implicit link; no link and a synthetic-link marker). Scrubbed: every",
+  "id, address, account member and description is a placeholder; a path is one of {{CODEX_HOME}},",
+  "{{CONFIG_FILE}}, {{CWD}} or {{SLOT}}. Feature and tool names and keys only. CodexPreflightActTests fills",
+  "the placeholders and runs the act pre-flight on it; FakeCodexActHost adds the direct list to the",
+  "process that takes the turns."
+ ],
+ "answers": {
+  "account/read": {
+   "account": {
+    "planType": "plus",
+    "type": "chatgpt"
+   },
+   "requiresOpenaiAuth": true
+  },
+  "config/read": {
+   "config": {
+    "analytics": {
+     "enabled": false
+    },
+    "approvals_reviewer": "user",
+    "apps": {
+     "_default": {
+      "approvals_reviewer": "user",
+      "default_tools_approval_mode": "prompt"
+     }
+    },
+    "features": {
+     "apps": true,
+     "apps_early_resource_discovery": false,
+     "browser_annotation_api": false,
+     "browser_use": false,
+     "browser_use_external": false,
+     "browser_use_full_cdp_access": false,
+     "code_mode": {
+      "enabled": false
+     },
+     "code_mode_host": false,
+     "code_mode_only_strict_3p_tools": false,
+     "codex_apps_mcp_2026_07_28": false,
+     "computer_use": false,
+     "connector_tool_result_passthrough": false,
+     "daemon_auto_start": false,
+     "default_mode_request_user_input": false,
+     "enable_mcp_apps": false,
+     "goals": false,
+     "guardian_approval": false,
+     "hooks": false,
+     "image_generation": false,
+     "in_app_browser": false,
+     "in_app_chat": false,
+     "in_app_dictation": false,
+     "in_app_local_automation": false,
+     "in_app_updates": false,
+     "in_app_voice": false,
+     "mcp_2026_07_28": false,
+     "mcp_lazy_stdio_startup": true,
+     "mcp_oauth_refresh_coordination": true,
+     "memories": false,
+     "multi_agent": false,
+     "multi_agent_v2": false,
+     "multi_environment_mcp": false,
+     "non_prefixed_mcp_tool_names": false,
+     "plugin_sharing": false,
+     "plugins": false,
+     "remote_plugin": false,
+     "request_permissions_tool": false,
+     "shell_snapshot": false,
+     "shell_tool": false,
+     "skill_mcp_dependency_install": false,
+     "skill_search": false,
+     "skip_host_skill_discovery": true,
+     "sleep_tool": false,
+     "tool_call_mcp_elicitation": false,
+     "tool_suggest": false,
+     "unified_exec": false,
+     "unified_exec_tty": false,
+     "view_image": false,
+     "workspace_dependencies": false
+    },
+    "history": {
+     "persistence": "none"
+    },
+    "log_dir": "{{SLOT}}/log",
+    "skills": {
+     "bundled": {
+      "enabled": false
+     },
+     "config": [
+      {
+       "enabled": false,
+       "name": "imagegen"
+      },
+      {
+       "enabled": false,
+       "name": "openai-docs"
+      },
+      {
+       "enabled": false,
+       "name": "plugin-creator"
+      },
+      {
+       "enabled": false,
+       "name": "review-agent"
+      },
+      {
+       "enabled": false,
+       "name": "skill-creator"
+      },
+      {
+       "enabled": false,
+       "name": "skill-installer"
+      }
+     ]
+    },
+    "sqlite_home": "{{SLOT}}/sqlite",
+    "tools": {
+     "experimental_request_user_input": {
+      "enabled": false
+     }
+    },
+    "web_search": "disabled"
+   },
+   "layers": [
+    {
+     "config": {},
+     "name": {
+      "file": "/etc/codex/config.toml",
+      "type": "system"
+     },
+     "version": "1"
+    },
+    {
+     "config": {
+      "features": {
+       "apps": false,
+       "browser_use": false,
+       "browser_use_external": false,
+       "browser_use_full_cdp_access": false,
+       "code_mode_host": false,
+       "computer_use": false,
+       "goals": false,
+       "guardian_approval": false,
+       "hooks": false,
+       "image_generation": false,
+       "in_app_browser": false,
+       "in_app_chat": false,
+       "in_app_dictation": false,
+       "in_app_local_automation": false,
+       "in_app_updates": false,
+       "memories": false,
+       "multi_agent": false,
+       "plugin_sharing": false,
+       "plugins": false,
+       "remote_plugin": false,
+       "shell_snapshot": false,
+       "shell_tool": false,
+       "skill_mcp_dependency_install": false,
+       "skill_search": false,
+       "skip_host_skill_discovery": true,
+       "sleep_tool": false,
+       "tool_call_mcp_elicitation": false,
+       "tool_suggest": false,
+       "unified_exec": false,
+       "unified_exec_tty": false,
+       "view_image": false,
+       "workspace_dependencies": false
+      },
+      "skills": {
+       "bundled": {
+        "enabled": false
+       },
+       "config": [
+        {
+         "enabled": false,
+         "name": "imagegen"
+        },
+        {
+         "enabled": false,
+         "name": "openai-docs"
+        },
+        {
+         "enabled": false,
+         "name": "plugin-creator"
+        },
+        {
+         "enabled": false,
+         "name": "review-agent"
+        },
+        {
+         "enabled": false,
+         "name": "skill-creator"
+        },
+        {
+         "enabled": false,
+         "name": "skill-installer"
+        }
+       ]
+      },
+      "web_search": "disabled"
+     },
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    {
+     "config": {
+      "analytics": {
+       "enabled": false
+      },
+      "approvals_reviewer": "user",
+      "apps": {
+       "_default": {
+        "approvals_reviewer": "user",
+        "default_tools_approval_mode": "prompt"
+       }
+      },
+      "features": {
+       "apps": true,
+       "apps_early_resource_discovery": false,
+       "browser_annotation_api": false,
+       "code_mode": {
+        "enabled": false
+       },
+       "code_mode_only_strict_3p_tools": false,
+       "codex_apps_mcp_2026_07_28": false,
+       "connector_tool_result_passthrough": false,
+       "daemon_auto_start": false,
+       "default_mode_request_user_input": false,
+       "enable_mcp_apps": false,
+       "in_app_voice": false,
+       "mcp_2026_07_28": false,
+       "mcp_lazy_stdio_startup": true,
+       "mcp_oauth_refresh_coordination": true,
+       "multi_agent_v2": false,
+       "multi_environment_mcp": false,
+       "non_prefixed_mcp_tool_names": false,
+       "request_permissions_tool": false,
+       "tool_call_mcp_elicitation": false
+      },
+      "history": {
+       "persistence": "none"
+      },
+      "log_dir": "{{SLOT}}/log",
+      "sqlite_home": "{{SLOT}}/sqlite",
+      "tools": {
+       "experimental_request_user_input": {
+        "enabled": false
+       }
+      }
+     },
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    }
+   ],
+   "origins": {
+    "analytics.enabled": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "approvals_reviewer": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "apps._default.approvals_reviewer": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "apps._default.default_tools_approval_mode": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.apps": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.apps_early_resource_discovery": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.browser_annotation_api": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.browser_use": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.browser_use_external": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.browser_use_full_cdp_access": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.code_mode.enabled": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.code_mode_host": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.code_mode_only_strict_3p_tools": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.codex_apps_mcp_2026_07_28": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.computer_use": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.connector_tool_result_passthrough": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.daemon_auto_start": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.default_mode_request_user_input": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.enable_mcp_apps": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.goals": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.guardian_approval": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.hooks": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.image_generation": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.in_app_browser": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.in_app_chat": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.in_app_dictation": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.in_app_local_automation": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.in_app_updates": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.in_app_voice": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.mcp_2026_07_28": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.mcp_lazy_stdio_startup": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.mcp_oauth_refresh_coordination": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.memories": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.multi_agent": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.multi_agent_v2": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.multi_environment_mcp": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.non_prefixed_mcp_tool_names": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.plugin_sharing": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.plugins": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.remote_plugin": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.request_permissions_tool": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.shell_snapshot": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.shell_tool": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.skill_mcp_dependency_install": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.skill_search": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.skip_host_skill_discovery": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.sleep_tool": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.tool_call_mcp_elicitation": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "features.tool_suggest": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.unified_exec": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.unified_exec_tty": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.view_image": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "features.workspace_dependencies": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "history.persistence": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "log_dir": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "skills.bundled.enabled": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "skills.config": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    },
+    "sqlite_home": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "tools.experimental_request_user_input.enabled": {
+     "name": {
+      "type": "sessionFlags"
+     },
+     "version": "3"
+    },
+    "web_search": {
+     "name": {
+      "file": "{{CONFIG_FILE}}",
+      "type": "user"
+     },
+     "version": "2"
+    }
+   }
+  },
+  "configRequirements/read": {
+   "requirements": null
+  },
+  "experimentalFeature/list": [
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "shell_tool",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "view_image",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "sleep_tool",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": true,
+    "name": "unified_exec",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "unified_exec_tty",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "shell_snapshot",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "code_mode_host",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "hooks",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "multi_agent",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": true,
+    "name": "apps",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "tool_suggest",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "plugins",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "in_app_browser",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "in_app_chat",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "in_app_dictation",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "in_app_local_automation",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "in_app_updates",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "browser_use",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "browser_use_full_cdp_access",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "browser_use_external",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "computer_use",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "remote_plugin",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "plugin_sharing",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "image_generation",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "skill_mcp_dependency_install",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "skill_search",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "guardian_approval",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "goals",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": false,
+    "name": "tool_call_mcp_elicitation",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "workspace_dependencies",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "memories",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": true,
+    "name": "skip_host_skill_discovery",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": true,
+    "name": "content_item_kinds",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": true,
+    "name": "fast_mode",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": true,
+    "name": "mentions_v2",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "codex_apps_mcp_2026_07_28",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "enable_mcp_apps",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "mcp_2026_07_28",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "apps_early_resource_discovery",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "default_mode_request_user_input",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "request_permissions_tool",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "code_mode",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "connector_tool_result_passthrough",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": false,
+    "name": "in_app_voice",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": false,
+    "name": "browser_annotation_api",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "multi_agent_v2",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": false,
+    "name": "daemon_auto_start",
+    "stage": "stable"
+   },
+   {
+    "defaultEnabled": true,
+    "enabled": true,
+    "name": "steer",
+    "stage": "removed"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "non_prefixed_mcp_tool_names",
+    "stage": "underDevelopment"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "multi_environment_mcp",
+    "stage": "underDevelopment"
+   },
+   {
+    "defaultEnabled": false,
+    "enabled": false,
+    "name": "code_mode_only_strict_3p_tools",
+    "stage": "underDevelopment"
+   }
+  ],
+  "hooks/list": {
+   "data": [
+    {
+     "cwd": "{{CWD}}",
+     "hooks": []
+    }
+   ]
+  },
+  "initialize": {
+   "codexHome": "{{CODEX_HOME}}",
+   "platformFamily": "unix",
+   "platformOs": "macos",
+   "userAgent": "glint/0.172.0 (fake)"
+  },
+  "mcpServerStatus/list": [
+   {
+    "authStatus": "chatGpt",
+    "httpOrigin": "{{URL}}",
+    "name": "codex_apps",
+    "resourceTemplates": [],
+    "resources": [],
+    "serverInfo": {
+     "name": "codex_apps",
+     "url": "{{URL}}"
+    },
+    "tools": {
+     "linear.save_issue": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_LINEAR}}",
+       "connector_name": "Linear",
+       "link_id": "{{LINK_ID_LINEAR}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {
+       "destructiveHint": true
+      },
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "addLabels": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "addReleases": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "assignee": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "blockedBy": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "blocks": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "cycle": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "delegate": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "description": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "dueDate": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "duplicateOf": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "estimate": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "id": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "labels": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "links": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "milestone": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "parentId": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "patch": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "priority": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "project": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "relatedTo": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "removeBlockedBy": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "removeBlocks": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "removeLabels": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "removeRelatedTo": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "removeReleases": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "setReleases": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "slaBreachesAt": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "slaType": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "state": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "team": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "template": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "title": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "linear.save_issue",
+      "title": "linear.save issue"
+     },
+     "linear_create_issue": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_LINEAR}}",
+       "connector_name": "Linear",
+       "link_id": "{{LINK_ID_LINEAR}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {},
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "description": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "team": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "title": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "linear_create_issue",
+      "title": "linear create issue"
+     },
+     "linear_delete_issue": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_LINEAR}}",
+       "connector_name": "Linear",
+       "link_id": "{{LINK_ID_LINEAR}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {
+       "destructiveHint": true
+      },
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "issue": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "linear_delete_issue",
+      "title": "linear delete issue"
+     },
+     "linear_replace_issue": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_LINEAR}}",
+       "connector_name": "Linear",
+       "link_id": "{{LINK_ID_LINEAR}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {
+       "destructiveHint": true
+      },
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "description": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "team": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "title": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "linear_replace_issue",
+      "title": "linear replace issue"
+     },
+     "linear_search_issues": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_LINEAR}}",
+       "connector_name": "Linear",
+       "link_id": "{{LINK_ID_LINEAR}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {
+       "readOnlyHint": true
+      },
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "query": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "team": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "linear_search_issues",
+      "title": "linear search issues"
+     },
+     "notion.notion-create-pages": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_NOTION}}",
+       "connector_name": "Notion",
+       "link_id": "{{LINK_ID_NOTION}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {
+       "destructiveHint": false,
+       "readOnlyHint": false
+      },
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "allow_async": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "creation_mode": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "instructions_version": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "pages": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "parent": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "position": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "skill": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "notion.notion-create-pages",
+      "title": "notion.notion-create-pages"
+     },
+     "notion.notion-update-page": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_NOTION}}",
+       "connector_name": "Notion",
+       "link_id": "{{LINK_ID_NOTION}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {
+       "destructiveHint": true
+      },
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "allow_async": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "allow_deleting_content": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "command": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "content": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "content_updates": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "cover": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "full_width": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "icon": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "instructions_version": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "is_skill": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "new_str": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "page_id": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "position": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "properties": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "skill": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "template_id": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "verification_expiry_days": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "verification_status": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "notion.notion-update-page",
+      "title": "notion.notion-update-page"
+     },
+     "notion_append": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_NOTION}}",
+       "connector_name": "Notion",
+       "link_id": "{{LINK_ID_NOTION}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {
+       "openWorldHint": false
+      },
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "page": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "text": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "notion_append",
+      "title": "notion append"
+     },
+     "notion_fetch": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_NOTION}}",
+       "connector_name": "Notion",
+       "link_id": "{{LINK_ID_NOTION}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {
+       "readOnlyHint": true
+      },
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "page": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "notion_fetch",
+      "title": "notion fetch"
+     },
+     "pets_adopt": {
+      "name": "pets_adopt",
+      "title": "pets adopt",
+      "description": "A description.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "q": {
+         "type": "string",
+         "description": "A description."
+        }
+       }
+      },
+      "annotations": {
+       "destructiveHint": true
+      },
+      "_meta": {
+       "_codex_apps": {
+        "requires_explicit_link_id": false,
+        "synthetic_link": true
+       },
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_PETS}}",
+       "connector_name": "Pets",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ]
+     },
+     "slack_read_channel": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_SLACK}}",
+       "connector_name": "Slack",
+       "link_id": "{{LINK_ID_SLACK}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {
+       "readOnlyHint": true
+      },
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "channel": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "slack_read_channel",
+      "title": "slack read channel"
+     },
+     "slack_send_message": {
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "{{CONNECTOR_ID_SLACK}}",
+       "connector_name": "Slack",
+       "link_id": "{{LINK_ID_SLACK}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "annotations": {},
+      "description": "A description.",
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ],
+      "inputSchema": {
+       "properties": {
+        "channel_id": {
+         "description": "A description.",
+         "type": "string"
+        },
+        "message": {
+         "description": "A description.",
+         "type": "string"
+        }
+       },
+       "type": "object"
+      },
+      "name": "slack_send_message",
+      "title": "slack send message"
+     },
+     "web_run": {
+      "name": "web_run",
+      "title": "web run",
+      "description": "A description.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "q": {
+         "type": "string",
+         "description": "A description."
+        }
+       }
+      },
+      "annotations": {
+       "openWorldHint": true
+      },
+      "_meta": {
+       "connector_description": "A description.",
+       "connector_id": "connector_openai_search_service",
+       "connector_name": "Search Service",
+       "link_id": "implicit_link::{{LINK_ID_SEARCH}}",
+       "openai/toolInvocation/invoking": "A description."
+      },
+      "icons": [
+       {
+        "src": "{{URL}}"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "plugin/installed": {
+   "marketplaces": []
+  },
+  "skills/list": {
+   "data": [
+    {
+     "cwd": "{{CWD}}",
+     "errors": [],
+     "skills": [
+      {
+       "enabled": false,
+       "name": "imagegen"
+      },
+      {
+       "enabled": false,
+       "name": "openai-docs"
+      },
+      {
+       "enabled": false,
+       "name": "plugin-creator"
+      },
+      {
+       "enabled": false,
+       "name": "review-agent"
+      },
+      {
+       "enabled": false,
+       "name": "skill-creator"
+      },
+      {
+       "enabled": false,
+       "name": "skill-installer"
+      }
+     ]
+    }
+   ]
+  },
+  "thread/start": {
+   "approvalPolicy": "untrusted",
+   "approvalsReviewer": "user",
+   "cwd": "{{CWD}}",
+   "instructionSources": [],
+   "model": "gpt-fake-5",
+   "modelProvider": "openai",
+   "sandbox": {
+    "networkAccess": false,
+    "type": "readOnly"
+   },
+   "thread": {
+    "cliVersion": "0.172.0",
+    "ephemeral": true,
+    "id": "{{THREAD_ID}}",
+    "path": null,
+    "preview": "A description."
+   }
+  }
+ }
+}

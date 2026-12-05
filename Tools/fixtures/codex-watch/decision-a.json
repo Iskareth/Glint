@@ -1,0 +1,34 @@
+{
+  "about": [
+    "What decision A (the owner, 2026-12-04: a ChatGPT act offers all the user's own apps as direct tools,",
+    "Codex's built-in apps never) mirrors from Codex's source, held at each release's tag by the Codex watch",
+    "(Tools/codex-watch-source.py, check --fetch). Each file must still hold each of its words; a word or a",
+    "file gone, a connector_openai_ id not listed here, CodeModeConfigToml's fields or code_mode_host's",
+    "default changed is amber, for a person to read before Glint's mirror (CodexActApps.swift,",
+    "CodexDirectNamespaces.swift) is trusted on that Codex. A flag in CodexRecipe.actRequiredListedOff gone",
+    "from the feature registry is red: an act would refuse. The paths are the rust-v0.172.0 ones the",
+    "decision's sources name; the first --fetch run confirms them. Words and paths only.",
+    "2026-12-04, fitted to the first --fetch run at rust-v0.172.0: codeModeFields are all six of the",
+    "table's fields there (Glint sends two, enabled and direct_only_tool_namespaces, and refuses an effective",
+    "code_mode with any other key); requires_explicit_link_id is read in core/src/mcp_tool_call/account.rs,",
+    "while auth_elicitation.rs only names the _codex_apps key."
+  ],
+  "codexVersion": "0.172.0",
+  "needles": {
+    "codex-rs/core/src/mcp_tool_call.rs": ["implicit_link::", "link_is_implicit"],
+    "codex-rs/core/src/mcp_tool_call/account.rs": ["resolve_account", "link_id", "requires_explicit_link_id"],
+    "codex-rs/codex-mcp/src/auth_elicitation.rs": ["_codex_apps"],
+    "codex-rs/connectors/src/runtime_projection.rs": ["synthetic_link"],
+    "codex-rs/rmcp-client/src/rmcp_client.rs": ["connector_name", "connector_display_name"],
+    "codex-rs/utils/plugins/src/mcp_connector.rs": ["sanitize_name"],
+    "codex-rs/codex-mcp/src/tools.rs": ["append_namespace_hash_suffix"],
+    "codex-rs/codex-mcp/src/codex_apps.rs": ["codex_apps"],
+    "codex-rs/codex-mcp/src/model_search.rs": ["connector_openai_search_service"],
+    "codex-rs/features/src/feature_configs.rs": ["CodeModeConfigToml", "direct_only_tool_namespaces"]
+  },
+  "firstPartyIds": ["connector_openai_search_service"],
+  "codeModeConfigIn": "codex-rs/features/src/feature_configs.rs",
+  "codeModeFields": ["enabled", "default_exec_yield_time_ms", "experimental_show_cell_overhead",
+                     "tool_input_schema_max_bytes", "excluded_tool_namespaces", "direct_only_tool_namespaces"],
+  "codeModeHostDefault": true
+}

@@ -1,0 +1,31 @@
+{
+  "about": [
+    "The approval path the Codex watch holds each release to (Tools/codex-watch-source.py, check --fetch;",
+    "the ChatGPT act build plan's C.4; THREAT-MODEL T42 (5)): the files that decide how Codex asks before",
+    "an app tool call runs, each with the SHA-256 of its text at the Codex versions whose text was read",
+    "for Glint's act session. A digest that is not listed is amber, and the report links the diff; add a",
+    "row here only once that diff has been read. The labels and the question id prefix are compared with",
+    "Tools/fixtures/codex-act-wire.json, never kept here. Paths and digests only."
+  ],
+  "labelsIn": "codex-rs/core/src/mcp_tool_call.rs",
+  "files": {
+    "codex-rs/core/src/mcp_tool_call.rs": [
+      {
+        "codexVersion": "0.172.0",
+        "sha256": "db59b92566d84653e98948646fdeb37efe42f5e95dbc4c36ca9d29a3b9f4b088"
+      }
+    ],
+    "codex-rs/connectors/src/app_tool_policy.rs": [
+      {
+        "codexVersion": "0.172.0",
+        "sha256": "46e745a4a607c561eb19ef953bafe1a4334b41559b5d91c3b7da04ee9f7c2835"
+      }
+    ],
+    "codex-rs/core/src/mcp_openai_file.rs": [
+      {
+        "codexVersion": "0.172.0",
+        "sha256": "6f43ff892f5fa6fe28cf153eefb550cb12e00c9cb78b086a66ab4cc8b876670c"
+      }
+    ]
+  }
+}

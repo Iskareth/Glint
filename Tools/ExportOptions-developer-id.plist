@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Tools/ExportOptions-developer-id.plist — how Tools/release.sh exports the
+  archive of a public release (M7; docs/RELEASING.md step 9): re-signed for direct
+  distribution with the owner's Developer ID Application certificate, chosen
+  by hand, written to a folder and never uploaded. Xcode re-signs Sparkle's
+  helpers, keeps the hardened runtime and strips get-task-allow on this export
+  (Sparkle's and Apple's documentation). The script adds `teamID` from
+  GLINT_RELEASE_TEAM to a copy; no team is committed here. Keys from
+  `xcodebuild -help` (Xcode 26.3).
+-->
+<plist version="1.0">
+<dict>
+	<key>method</key>
+	<string>developer-id</string>
+	<key>signingStyle</key>
+	<string>manual</string>
+	<key>signingCertificate</key>
+	<string>Developer ID Application</string>
+	<key>destination</key>
+	<string>export</string>
+</dict>
+</plist>

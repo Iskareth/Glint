@@ -1,0 +1,331 @@
+# project.yml — the source of truth for the Xcode project (PLAN §4.11).
+#
+# `Glint.xcodeproj` is generated from this file and is git-ignored: a generated
+# project produces unreviewable diffs and merge conflicts in a repository meant
+# to take outside contributions (ARCHITECTURE §12). Run `xcodegen generate`
+# after cloning and after every change here.
+#
+# Two things in this file are deliberate and easy to "clean up" by mistake:
+#
+#   · **Signing is on from the first build.** macOS binds the Accessibility
+#     grant to the code's designated requirement, and an ad-hoc signature makes
+#     that requirement the cdhash — which changes on every rebuild, so the user
+#     would have to re-grant Accessibility each time and the development loop
+#     would be unusable (PLAN §2.3, §4.11, ARCHITECTURE §10). CI overrides this
+#     because a runner has no identity; that override lives in the workflow,
+#     not here.
+#   · **`LSUIElement`** is what makes Glint a menu-bar app with no Dock icon
+#     (PLAN §3.7). Removing it would also break DESIGN §3's first never-rule,
+#     because a regular app activating on launch steals focus from the source
+#     app. Since M10a Glint shows a Dock icon at runtime while a window of its
+#     own is open, and only then (`App/DockIcon.swift`, DESIGN decision 351);
+#     a launch — at login or in the background — still starts it with none.
+
+name: Glint
+
+options:
+  minimumXcodeGenVersion: "2.46.0"
+  bundleIdPrefix: com.iskareth
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "14.0"
+  groupSortPosition: top
+  generateEmptyDirectories: false
+
+# Local packages by path, plus two external dependencies: KeyboardShortcuts
+# (M1) and Sparkle (M7, the owner's decision of 2026-10-20, PLAN §10).
+# Every external dependency is pinned to an **exact** version and carries a row
+# in docs/ARCHITECTURE.md §10 with its licence (CLAUDE.md: "New dependency =
+# pinned exact version **and** a row in docs/ARCHITECTURE.md"), and Settings ›
+# About shows its notice whole (`ThirdPartyNoticesTests` reads this block).
+#
+# The app target's `Package.resolved` lives inside the generated .xcodeproj,
+# which is ignored — so `exactVersion` here is what makes a clean checkout
+# reproducible (see the note in .gitignore).
+packages:
+  GlintCore:
+    path: Packages/GlintCore
+  GlintEngines:
+    path: Packages/GlintEngines
+  GlintAccess:
+    path: Packages/GlintAccess
+  GlintUI:
+    path: Packages/GlintUI
+  KeyboardShortcuts:
+    # MIT. Carbon hot keys, so the global hotkey needs no extra permission
+    # (PLAN §4.6 step 1, §4.11).
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    exactVersion: 3.1.0
+  Sparkle:
+    # MIT, with the external licences its LICENSE lists (bsdiff, sais,
+    # orlp/ed25519, SUSignatureVerifier): updates, EdDSA-signed (PLAN §4.11).
+    # A **prebuilt binary**: its manifest is one `.binaryTarget` whose zip
+    # SwiftPM fetches from Sparkle's GitHub release and checks against the
+    # checksum the manifest pins (ARCHITECTURE §10). Linked to Glint only.
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.10.0
+
+settings:
+  base:
+    # One version for Glint, the practice helper inside it and the test bed
+    # (M7). MARKETING_VERSION is what About and the DMG's name show;
+    # CURRENT_PROJECT_VERSION becomes CFBundleVersion, the number Sparkle
+    # compares to decide what is newer, so it is a whole number that goes up
+    # every public release (docs/RELEASING.md step 7). Set here and nowhere
+    # else: a target that set its own would ship a helper with another version.
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Swift 6 language mode, strict concurrency, everywhere (CLAUDE.md).
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ALWAYS_SEARCH_USER_PATHS: NO
+    CLANG_ENABLE_OBJC_WEAK: YES
+    ENABLE_STRICT_OBJC_MSGSEND: YES
+    GCC_NO_COMMON_BLOCKS: YES
+    SWIFT_EMIT_LOC_STRINGS: NO
+    DEAD_CODE_STRIPPING: YES
+  configs:
+    Debug:
+      SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+      ONLY_ACTIVE_ARCH: YES
+    Release:
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+      SWIFT_COMPILATION_MODE: wholemodule
+
+targets:
+  Glint:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: App
+        excludes:
+          # Generated from the `info:` block below on every `xcodegen
+          # generate`, so it is build input, not a source file.
+          - "Info.plist"
+          # The Icon Composer icon stays in the repo but out of the target
+          # until M6b (DESIGN decision D34). Built beside the PNG set, actool
+          # 26.3 compiles the `.icon` into both `Assets.car` and
+          # `AppIcon.icns` and the classic set is not used at all — so macOS
+          # 14 and 15 would get the `.icon`'s rendering, prism at every size,
+          # instead of the classic set's per-size rule (D7). Measured on the
+          # built bundle, 2026-10-10.
+          - "AppIcon.icon"
+    dependencies:
+      - package: GlintCore
+        product: GlintCore
+      - package: GlintEngines
+        product: GlintEngines
+      - package: GlintAccess
+        product: GlintAccess
+      - package: GlintUI
+        product: GlintUI
+      - package: KeyboardShortcuts
+        product: KeyboardShortcuts
+      # Updates (M7): the updater starts only in a Release build carrying the
+      # owner's public key (`UpdatePolicy` [Core], App/Updates).
+      - package: Sparkle
+        product: Sparkle
+      # Try it's sample email (M6a, D29): a separate app, so Glint's guards
+      # meet it as any other app's window. Copied into the bundle at
+      # Contents/Helpers and signed there.
+      - target: GlintPractice
+        embed: true
+        codeSign: true
+        copy:
+          destination: wrapper
+          subpath: Contents/Helpers
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: Glint
+        CFBundleDisplayName: Glint
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundlePackageType: APPL
+        # No Dock icon, no app menu, no activation on launch (PLAN §3.7).
+        LSUIElement: true
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "MIT-licensed. See LICENSE."
+        # Accessibility is granted through TCC's own list, not through a usage
+        # string, so there is no NS*UsageDescription key for it.
+        #
+        # Memory (M9, PLAN §3.10): the user chooses the folder in the Open
+        # panel and Glint keeps a plain bookmark (it is not sandboxed), which
+        # should need no prompt (THREAT-MODEL T35). But a folder inside
+        # ~/Documents, ~/Desktop or ~/Downloads — where an Obsidian vault often
+        # lives — may make macOS ask again on a later launch, when the bookmark
+        # is resolved, and its prompt then shows the sentence below for that
+        # folder. Unmeasured: OWNER-CHECKS items 470 and 493.
+        NSDocumentsFolderUsageDescription: "Glint writes only the memories you save, into the Glint folder inside the folder you chose, and reads nothing else there."
+        NSDesktopFolderUsageDescription: "Glint writes only the memories you save, into the Glint folder inside the folder you chose, and reads nothing else there."
+        NSDownloadsFolderUsageDescription: "Glint writes only the memories you save, into the Glint folder inside the folder you chose, and reads nothing else there."
+        # No other NS*UsageDescription key: no camera, no microphone, no
+        # contacts, no automation (PLAN §4.10).
+        #
+        # Sparkle 2.10 (M7; sparkle-project.org/documentation/customization).
+        # `UpdateInfoKeysTests` [UI] reads this block and fails on any drift,
+        # and `release.sh --public` checks the built Info.plist again.
+        # The feed: `UpdateEndpoints.appcast` [Core], compared exactly.
+        SUFeedURL: https://iskareth.github.io/glint/appcast.xml
+        # The owner's EdDSA public key, from the Glint target's Release
+        # config only (below): empty until he pastes it, and empty in every
+        # Debug build — where `UpdatePolicy` refuses to start the updater.
+        SUPublicEDKey: $(GLINT_SPARKLE_PUBLIC_KEY)
+        # No system profile on the appcast request: the one way "no
+        # telemetry" could become false by configuration (THREAT-MODEL T10).
+        SUEnableSystemProfiling: false
+        # Nothing installs by itself: each update is the user's to agree to,
+        # and the alert offers no "install automatically" choice.
+        SUAutomaticallyUpdate: false
+        SUAllowsAutomaticUpdates: false
+        # The download's EdDSA signature is checked before it is extracted,
+        # and the appcast itself must be signed.
+        SUVerifyUpdateBeforeExtraction: true
+        SURequireSignedFeed: true
+        # ...and an appcast the key did not sign is never acted on, however
+        # long it keeps failing. Sparkle's default acts on one after 20 days
+        # and then takes a DMG Developer ID signed by the same team in place
+        # of the key's signature (its key-rotation fallback): a second way to
+        # ship an update. `0` turns that off (THREAT-MODEL A7, T10); losing
+        # the private key then strands every installed copy, as RELEASING
+        # says. Read from the Info.plist only, never from the defaults.
+        SUSignedFeedFailureExpirationInterval: 0
+        # Off until the user turns it on in Settings › About or from the menu
+        # bar's one-time row — never Sparkle's own permission prompt, which
+        # activates Glint unasked (DESIGN §3). `SUEnableJavaScript` is
+        # deliberately absent: release notes are plain text.
+        SUEnableAutomaticChecks: false
+    settings:
+      base:
+        PRODUCT_NAME: Glint
+        PRODUCT_BUNDLE_IDENTIFIER: com.iskareth.glint
+        # Signed from the first build so the Accessibility grant survives a
+        # rebuild — see the header of this file.
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: AZDQH8WVJ9
+        CODE_SIGN_IDENTITY: "Apple Development"
+        ENABLE_HARDENED_RUNTIME: YES
+        # The App Store sandbox and Accessibility control are mutually
+        # exclusive, which is why App Store distribution is out of scope
+        # (PLAN §3.8). Stated rather than left to a default.
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES
+        # The app icon (M6a, Solitaire): the classic PNG set in
+        # App/Assets.xcassets/AppIcon.appiconset, rendered from the mark by
+        # `swift run GlintUIDemo --render-app-icon` and committed.
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Release:
+          # The owner's Sparkle EdDSA **public** key, base64 of 32 bytes
+          # (docs/RELEASING.md's key step). Defined here and nowhere else, so
+          # a Debug build has none and never starts the updater; empty until
+          # he pastes it, and while empty a Release build says "Updates
+          # aren't set up in this build." The private key never leaves his
+          # login keychain.
+          GLINT_SPARKLE_PUBLIC_KEY: ""
+
+  # The fixture app of PLAN §7 (M2) and §8. Not shipped, not signed for
+  # distribution, and never built by CI — `Tools/ax-tests.sh` builds it, and
+  # the tests that drive it are skipped unless `GLINT_AX_TESTS=1` is set.
+  #
+  # A **normal** app, deliberately: unlike Glint it must be able to become
+  # frontmost and hold keyboard focus, because "which app is in front" is the
+  # first question every read asks, and a bed that could not come forward would
+  # be testing nothing.
+  GlintTestBed:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: TestBed
+        excludes:
+          - "Info.plist"
+    info:
+      path: TestBed/Info.plist
+      properties:
+        CFBundleName: GlintTestBed
+        CFBundleDisplayName: GlintTestBed
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundlePackageType: APPL
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "MIT-licensed. See LICENSE."
+    settings:
+      base:
+        PRODUCT_NAME: GlintTestBed
+        PRODUCT_BUNDLE_IDENTIFIER: com.iskareth.glint.testbed
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: AZDQH8WVJ9
+        CODE_SIGN_IDENTITY: "Apple Development"
+        # The sandbox is off for the same reason it is off in Glint: with it on,
+        # `DistributedNotificationCenter` cannot carry a `userInfo`, and the
+        # echoed selection is what makes a failure legible (TestBedCommand.swift).
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+
+  # Try it's practice helper (M6a lane O, D29): one window holding a sample
+  # email in a plain-text NSTextView. Shipped inside Glint at
+  # `Contents/Helpers/Glint Practice.app`, launched only by Try it's `Open the
+  # practice email`, and quit with onboarding and with Glint. No profile row
+  # (the native default), and it writes nothing.
+  #
+  # **`LSUIElement`**: no Dock icon and no ⌘⇥ entry, with its own installed
+  # Edit menu so ⌘V, ⌘Z and Edit ▸ Copy work while it is active. Signed by the
+  # same team with the hardened runtime, sandbox off as in Glint, and
+  # notarised with it in M7.
+  GlintPractice:
+    type: application
+    platform: macOS
+    # The bundle's name, `Glint Practice.app`, which the copy into Glint's
+    # Helpers folder and `PracticeLauncher` both name.
+    productName: Glint Practice
+    deploymentTarget: "14.0"
+    sources:
+      - path: Practice
+        excludes:
+          - "Info.plist"
+    info:
+      path: Practice/Info.plist
+      properties:
+        CFBundleName: Glint Practice
+        CFBundleDisplayName: Glint Practice
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundlePackageType: APPL
+        LSUIElement: true
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "MIT-licensed. See LICENSE."
+    settings:
+      base:
+        PRODUCT_NAME: Glint Practice
+        PRODUCT_BUNDLE_IDENTIFIER: com.iskareth.glint.practice
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: AZDQH8WVJ9
+        CODE_SIGN_IDENTITY: "Apple Development"
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_APP_SANDBOX: NO
+
+schemes:
+  GlintTestBed:
+    build:
+      targets:
+        GlintTestBed: all
+    run:
+      config: Debug
+  Glint:
+    build:
+      targets:
+        Glint: all
+    run:
+      config: Debug
+      # The engines are faked in M1 and the selection reader is real, so a run
+      # needs nothing from the environment.
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
